@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué tipo de mediador pedagógico eres?</title>
+    <style>
+        /* 
+           ================================================================
+           ESTILOS CSS (Personalizables por el docente)
+           ================================================================
+        */
+        :root {
+            --primary-color: #4f46e5; /* Azul educativo */
+            --primary-light: #eef2ff;
+            --accent-color: #10b981; /* Verde éxito */
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .instruction {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Zona de Selección */
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .feature-card.selected {
+            border-color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        .feature-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .checkbox-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            background: white;
+        }
+
+        .selected .checkbox-indicator {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .selected .checkbox-indicator::after {
+            content: '✓';
+            color: white;
+            display: block;
+            text-align: center;
+            font-size: 14px;
+            line-height: 18px;
+        }
+
+        /* Botón Principal */
+        .actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #4338ca;
+            transform: scale(1.05);
+        }
+
+        .btn:disabled {
+            background-color: var(--border-color);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Zona de Resultado */
+        #result-container {
+            display: none;
+            margin-top: 40px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary-color);
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .metaphor {
+            font-style: italic;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            text-align: justify;
+            color: #334155;
+        }
+
+        .lists-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .list-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 5px;
+        }
+
+        .list-section ul {
+            list-style: none;
+        }
+
+        .list-section li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .list-section li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .suggestion-box {
+            background: var(--primary-light);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .suggestion-box strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .lists-container {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 1.8rem; }
+            .profile-name { font-size: 2rem; }
+        }
+
+        /* Mensaje de límite */
+        .limit-msg {
+            color: #ef4444;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ENCABEZADO -->
+        <header id="main-header">
+            <h1 id="app-title">¿Qué tipo de mediador pedagógico eres?</h1>
+            <p class="instruction" id="app-instruction">Selecciona entre 3 y 4 características que representen tu forma de mediar el aprendizaje.</p>
+        </header>
+
+        <!-- ZONA DE SELECCIÓN -->
+        <div id="selection-area">
+            <div class="selection-grid" id="features-grid">
+                <!-- Las tarjetas se generan vía JavaScript -->
+            </div>
+
+            <div class="actions">
+                <button id="generate-btn" class="btn" disabled>Descubrir mi perfil de mediador</button>
+                <div id="limit-msg" class="limit-msg">Puedes elegir máximo cuatro características.</div>
+            </div>
+        </div>
+
+        <!-- ZONA DE RESULTADO -->
+        <div id="result-container">
+            <div class="result-card">
+                <h2 class="profile-name" id="res-name">Nombre del Perfil</h2>
+                <span class="metaphor" id="res-metaphor">"Metáfora pedagógica"</span>
+                
+                <p class="description" id="res-description">
+                    Descripción generada...
+                </p>
+
+                <div class="lists-container">
+                    <div class="list-section">
+                        <h4>Fortalezas pedagógicas</h4>
+                        <ul id="res-strengths">
+                            <!-- Items -->
+                        </ul>
+                    </div>
+                    <div class="list-section">
+                        <h4>Sugerencia de mejora</h4>
+                        <div class="suggestion-box">
+                            <strong id="res-suggestion-title">Recomendación:</strong>
+                            <p id="res-suggestion-text">Texto de mejora...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="retry-btn" class="btn" style="background-color: var(--text-muted);">Intentar de nuevo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* 
+           ================================================================
+           LÓGICA JAVASCRIPT (Personalizable por el docente)
+           ================================================================
+        */
+
+        // 1. LISTA DE CARACTERÍSTICAS
+        const features = [
+            { id: 1, title: "Promotor del aprendizaje significativo", desc: "Diseña experiencias educativas que conectan los contenidos con la vida cotidiana del estudiante." },
+            { id: 2, title: "Facilitador del aprendizaje activo", desc: "Favorece metodologías participativas donde el estudiante investiga, experimenta y reflexiona." },
+            { id: 3, title: "Sensible a la dimensión emocional", desc: "Reconoce que las emociones influyen directamente en la motivación y en la construcción del conocimiento." },
+            { id: 4, title: "Integrador de saberes interdisciplinarios", desc: "Relaciona distintos campos del conocimiento para comprender problemas reales de manera integral." },
+            { id: 5, title: "Promotor de la autonomía", desc: "Fomenta que el alumnado tome decisiones sobre su proceso de aprendizaje y pensamiento crítico." },
+            { id: 6, title: "Generador de experiencias contextualizadas", desc: "Integra el entorno social, cultural y ambiental en las actividades educativas." },
+            { id: 7, title: "Orientador del aprendizaje colaborativo", desc: "Promueve la interacción y el diálogo entre estudiantes, valorando el aprendizaje social." },
+            { id: 8, title: "Diseñador de ambientes estimulantes", desc: "Crea situaciones pedagógicas dinámicas que despiertan la curiosidad y la creatividad." },
+            { id: 9, title: "Reflexivo sobre su práctica", desc: "Analiza constantemente su labor docente, evaluando y adaptando estrategias al contexto." },
+            { id: 10, title: "Mediador del pensamiento crítico", desc: "Estimula el análisis de múltiples perspectivas y la problematización de la realidad." },
+            { id: 11, title: "Promotor de la innovación", desc: "Incorpora estrategias que permiten generar ideas originales y soluciones innovadoras." },
+            { id: 12, title: "Reconocedor de la diversidad", desc: "Adapta estrategias a distintos estilos y ritmos, promoviendo la inclusión educativa." },
+            { id: 13, title: "Conector entre teoría y práctica", desc: "Propicia experiencias donde los conceptos se aplican en situaciones reales o simuladas." },
+            { id: 14, title: "Acompañante del proceso", desc: "Asume un rol de guía que orienta y motiva, más que de autoridad que controla." },
+            { id: 15, title: "Integrador ético y humanista", desc: "Promueve valores, responsabilidad social y compromiso con el bienestar colectivo." }
+        ];
+
+        // 2. BANCO DE TEXTOS PARA LA GENERACIÓN (Para que el perfil sea "interpretativo")
+        const narrativePieces = {
+            1: "su práctica se fundamenta en la búsqueda constante de sentido, logrando que cada concepto resuene en la realidad inmediata del aprendiz.",
+            2: "dinamiza el aula convirtiéndola en un laboratorio de ideas donde el hacer y el pensar se entrelazan en un ciclo de aprendizaje constante.",
+            3: "cultiva un jardín afectivo donde la seguridad emocional es el abono principal para que el intelecto florezca sin miedos.",
+            4: "teje puentes entre disciplinas, rompiendo la fragmentación del saber para ofrecer una visión holística y compleja del mundo.",
+            5: "empodera al estudiante, entregándole las llaves de su propio proceso educativo para formar ciudadanos capaces de autodirigirse.",
+            6: "ancla el conocimiento en el territorio, haciendo que la comunidad y el entorno sean los escenarios vivos del aprendizaje.",
+            7: "entiende que nadie aprende solo, por lo que orquesta diálogos y encuentros que transforman el grupo en una comunidad de indagación.",
+            8: "es un arquitecto de la curiosidad, diseñando espacios físicos y simbólicos que invitan irresistiblemente a la exploración.",
+            9: "mantiene una mirada autocrítica y evolutiva, entendiendo que la mediación es un arte que se perfecciona en la reflexión cotidiana.",
+            10: "desafía las verdades absolutas, invitando a sus estudiantes a mirar detrás de lo evidente y a construir juicios propios y fundamentados.",
+            11: "abre ventanas a lo inédito, permitiendo que el error sea visto como un trampolín hacia soluciones creativas y transformadoras.",
+            12: "celebra la policromía del aula, ajustando su compás al ritmo único de cada ser humano para que nadie se quede atrás.",
+            13: "borra las fronteras entre el aula y la vida, asegurando que cada teoría encuentre su utilidad en la resolución de problemas reales.",
+            14: "camina al lado del estudiante, ofreciendo el andamiaje necesario para que el otro alcance cumbres que no creía posibles.",
+            15: "impregna cada lección con una profunda ética del cuidado, recordando que educar es, ante todo, un acto de amor y compromiso social."
+        };
+
+        const profileNames = [
+            "Mediador Catalizador de Experiencias",
+            "Arquitecto de Aprendizajes Vivos",
+            "Guía del Pensamiento Complejo",
+            "Mediador Humanista Reflexivo",
+            "Tejedor de Saberes Contextualizados",
+            "Facilitador de Autonomías Críticas",
+            "Mediador de la Curiosidad Infinita"
+        ];
+
+        const metaphors = [
+            "Eres el faro que no impone el rumbo, sino que ilumina las posibilidades del mar.",
+            "Actúas como el puente que une la curiosidad del presente con la sabiduría del futuro.",
+            "Eres el jardinero que prepara el suelo para que cada semilla crezca a su propio ritmo.",
+            "Tu mediación es como una brújula que ayuda a navegar el océano de la complejidad.",
+            "Eres el eco que devuelve preguntas en lugar de respuestas, invitando al viaje interior."
+        ];
+
+        // 3. ESTADO DE LA APLICACIÓN
+        let selectedIds = [];
+
+        // 4. ELEMENTOS DEL DOM
+        const grid = document.getElementById('features-grid');
+        const btnGenerate = document.getElementById('generate-btn');
+        const btnRetry = document.getElementById('retry-btn');
+        const limitMsg = document.getElementById('limit-msg');
+        const selectionArea = document.getElementById('selection-area');
+        const resultContainer = document.getElementById('result-container');
+        const header = document.getElementById('main-header');
+
+        // 5. INICIALIZACIÓN
+        function init() {
+            features.forEach(f => {
+                const card = document.createElement('div');
+                card.className = 'feature-card';
+                card.innerHTML = `
+                    <div class="checkbox-indicator"></div>
+                    <h3>${f.title}</h3>
+                    <p>${f.desc}</p>
+                `;
+                card.onclick = () => toggleSelection(f.id, card);
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleSelection(id, element) {
+            const index = selectedIds.indexOf(id);
+            
+            if (index > -1) {
+                // Deseleccionar
+                selectedIds.splice(index, 1);
+                element.classList.remove('selected');
+                limitMsg.style.opacity = '0';
+            } else {
+                // Seleccionar
+                if (selectedIds.length < 4) {
+                    selectedIds.push(id);
+                    element.classList.add('selected');
+                } else {
+                    limitMsg.style.opacity = '1';
+                }
+            }
+            
+            // Validar botón
+            btnGenerate.disabled = selectedIds.length < 3;
+        }
+
+        // 6. GENERACIÓN DEL PERFIL
+        btnGenerate.onclick = () => {
+            generateProfile();
+        };
+
+        function generateProfile() {
+            // Ocultar selección
+            selectionArea.style.display = 'none';
+            header.style.display = 'none';
+
+            // Seleccionar elementos aleatorios para variedad
+            const randomName = profileNames[Math.floor(Math.random() * profileNames.length)];
+            const randomMetaphor = metaphors[Math.floor(Math.random() * metaphors.length)];
+
+            // Construir descripción (90-120 palabras aprox)
+            let descText = "Como mediador pedagógico, usted encarna un estilo profundamente comprometido con la transformación del sujeto. ";
+            
+            // Integrar las piezas narrativas de los seleccionados
+            selectedIds.forEach((id, idx) => {
+                const piece = narrativePieces[id];
+                if (idx === 0) descText += "Se distingue porque " + piece;
+                else if (idx === selectedIds.length - 1) descText += " Finalmente, " + piece;
+                else descText += " Además, " + piece;
+            });
+
+            descText += " Esta forma de actuar no solo facilita la adquisición de contenidos, sino que promueve una mediación latinoamericana centrada en la emancipación y el pensamiento crítico. Su labor trasciende la instrucción técnica para convertirse en un acompañamiento ético que reconoce la singularidad de cada estudiante en su contexto real.";
+
+            // Fortalezas (usar títulos de los seleccionados)
+            const strengthsList = selectedIds.map(id => {
+                const feat = features.find(f => f.id === id);
+                return `Capacidad excepcional como ${feat.title.toLowerCase()}.`;
+            });
+
+            // Sugerencia (basada en algo no seleccionado o general)
+            const suggestions = [
+                "Intente integrar más herramientas digitales que potencien la colaboración asincrónica.",
+                "Considere dedicar más espacios a la sistematización de experiencias con sus estudiantes.",
+                "Podría fortalecer su práctica incorporando más momentos de autoevaluación metacognitiva.",
+                "Explore nuevas formas de vincular su disciplina con problemas ambientales globales."
+            ];
+            const randomSuggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
+
+            // Llenar el DOM
+            document.getElementById('res-name').innerText = randomName;
+            document.getElementById('res-metaphor').innerText = `"${randomMetaphor}"`;
+            document.getElementById('res-description').innerText = descText;
+            
+            const strengthsUl = document.getElementById('res-strengths');
+            strengthsUl.innerHTML = '';
+            strengthsList.slice(0, 3).forEach(s => {
+                const li = document.createElement('li');
+                li.innerText = s;
+                strengthsUl.appendChild(li);
+            });
+
+            document.getElementById('res-suggestion-text').innerText = randomSuggestion;
+
+            // Mostrar resultado
+            resultContainer.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // 7. REINTENTAR
+        btnRetry.onclick = () => {
+            selectedIds = [];
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(c => c.classList.remove('selected'));
+            btnGenerate.disabled = true;
+            resultContainer.style.display = 'none';
+            selectionArea.style.display = 'block';
+            header.style.display = 'block';
+            window.scrollTo(0, 0);
+        };
+
+        // Iniciar
+        init();
+    </script>
+</body>
+</html>
